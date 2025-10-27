@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Öğrenci Matematik Değerlendirme Sistemi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen p-6">
+    <div class="max-w-6xl mx-auto">
+        <h1 class="text-3xl font-bold text-indigo-800 mb-8 text-center">Dönem Sonu Matematik Değerlendirme Sistemi</h1>
+        
+        <!-- Tab Navigation -->
+        <div class="flex mb-6 bg-white rounded-lg shadow-md overflow-hidden">
+            <button id="tab-evaluation" class="flex-1 py-3 px-6 bg-indigo-600 text-white font-medium">Değerlendirme</button>
+            <button id="tab-grades" class="flex-1 py-3 px-6 bg-gray-200 text-gray-700 font-medium hover:bg-gray-300">Not Girişi</button>
+            <button id="tab-comments" class="flex-1 py-3 px-6 bg-gray-200 text-gray-700 font-medium hover:bg-gray-300">Yorum Ayarları</button>
+        </div>
+
+        <!-- Evaluation Tab -->
+        <div id="evaluation-tab" class="space-y-6">
+            <!-- Auto Evaluation Button -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4">Otomatik Değerlendirme</h2>
+                <p class="text-gray-600 mb-4">Tüm öğrenciler not ortalamalarına göre otomatik olarak gruplandırılacak ve yorumları hazırlanacak.</p>
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-4 text-sm">
+                    <div class="bg-green-100 p-2 rounded text-center">
+                        <div class="font-semibold text-green-800">Çok İyi</div>
+                        <div class="text-green-600">80-100</div>
+                        <div class="text-green-500">7 öğrenci</div>
+                    </div>
+                    <div class="bg-blue-100 p-2 rounded text-center">
+                        <div class="font-semibold text-blue-800">İyi</div>
+                        <div class="text-blue-600">66-79</div>
+                        <div class="text-blue-500">6 öğrenci</div>
+                    </div>
+                    <div class="bg-yellow-100 p-2 rounded text-center">
+                        <div class="font-semibold text-yellow-800">Orta İyi</div>
+                        <div class="text-yellow-600">51-65</div>
+                        <div class="text-yellow-500">11 öğrenci</div>
+                    </div>
+                    <div class="bg-orange-100 p-2 rounded text-center">
+                        <div class="font-semibold text-orange-800">Orta Düşük</div>
+                        <div class="text-orange-600">28-50</div>
+                        <div class="text-orange-500">19 öğrenci</div>
+                    </div>
+                    <div class="bg-red-100 p-2 rounded text-center">
+                        <div class="font-semibold text-red-800">Düşük</div>
+                        <div class="text-red-600">14-27</div>
+                        <div class="text-red-500">11 öğrenci</div>
+                    </div>
+                    <div class="bg-red-200 p-2 rounded text-center">
+                        <div class="font-semibold text-red-900">Çok Düşük</div>
+                        <div class="text-red-700">0-13</div>
+                        <div class="text-red-600">11 öğrenci</div>
+                    </div>
+                </div>
+                <button id="auto-evaluate" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 font-medium">Tüm Yorumları Otomatik Oluştur</button>
+            </div>
+
+            <!-- Student List Input -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4">Sınıf Listesi (Manuel Değerlendirme)</h2>
+                <textarea 
+                    id="student-list" 
+                    placeholder="Öğrenci isimlerini her satıra bir tane gelecek şekilde yapıştırın..."
+                    class="w-full h-32 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                >6A SINIFI:
+Sare YILMAZ
+Ada ERAKPINAR
+Atlas BAHADIR
+Duru Mira ÖDÜL
+Cem AKDENİZ
+Ela YILMAZ
+Mert Ali ÜNLÜ
+Asya Mina ÖZ
+Aysan SEIFZADEH
+Bade SEZGİN
+Deniz GÖKSU
+Deniz Erol BAŞARSLAN
+Melis Mira OSMANBAŞ
+Mirza ÖZBEKLİ
+Ömer KALEBAŞ
+Sarp BALCIOĞLU
+Selim SANCAK
+Berken Arel AYAZ
+Duru KÜÇÜKSÜMBÜL
+Kerem SAYAR
+Yağız AVCI
+Doğukan KILIÇ
+
+6B SINIFI:
+Anıl Cansu YILMAZ
+Demir Ali KABAKTAŞ
+Deniz ÇAKIR
+Efe ÇAĞLAR
+Efe ATTEPE
+Eymen ÖZDEMİR
+Mira TEMÜR
+Nazlı USKUÇ
+Ayşe Serra KARTAL
+Batu DURUKAN
+Derin BOZKURT
+Derin Sinef DİN
+Elif Sare GENÇALP
+Elis TEKE
+Erdal Atilla ŞAKAR
+Mert Rızgar YEŞİLMEN
+Pelin USTA
+Abdulkadir Alp ALTINTAŞ
+Ayşe Öykü YILDIRIM
+Bade ŞAHİN
+Egemen ÇALIŞKAN
+Ares Süleyman DOĞAN
+
+6C SINIFI:
+Asya KARAMAN
+Cemal SALMANLI
+Doruk DOĞAN
+Alya Sena ÇİÇEK
+Arven TÜRK
+Ayaz Ali YILDIRIM
+Halil İbrahim BAYSOY
+İpek PAPİN
+Kerem TEKİN
+Mehmet Çağan KIZILOĞLU
+Mira İNECİ
+Ali Kaan MERCAN
+Nasri ÇİÇEK
+Rabia Bahar ÇAN
+Yağmur Elif BİNGÖL
+Elif Adriana OKUR
+Kuzey PEKŞEN
+Mehmet Yaman MUMCU
+Sarp SALİHOĞLU
+Barış TOKGÖZ
+Cansu YILMAZ
+Öykü CAP</textarea>
+                <button id="process-students" class="mt-3 bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700">Öğrencileri İşle</button>
+            </div>
+
+            <!-- Students Grid -->
+            <div id="students-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Students will be populated here -->
+            </div>
+
+            <!-- Output Area -->
+            <div id="output-area" class="bg-white rounded-lg shadow-md p-6 hidden">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4">Oluşturulan Yorumlar</h2>
+                <div id="comments-list" class="space-y-4 mb-4">
+                    <!-- Individual comments will be populated here -->
+                </div>
+                <div class="border-t pt-4">
+                    <button id="copy-all-comments" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700">Tümünü Kopyala</button>
+                    <span id="copy-all-feedback" class="ml-2 text-green-600 hidden">Tümü Kopyalandı!</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grades Input Tab -->
+        <div id="grades-tab" class="hidden">
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4">Öğrenci Notları Girişi</h2>
+                <p class="text-gray-600 mb-4">Öğrenci isimlerini ve notlarını aşağıdaki formatta giriniz. Her satırda bir öğrenci olacak şekilde: "İsim Soyisim: Not"</p>
+                
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Örnek Format:</label>
+                    <div class="bg-gray-100 p-3 rounded text-sm text-gray-700">
+                        Ahmet YILMAZ: 85.5<br>
+                        Ayşe KAYA: 72.3<br>
+                        Mehmet ÖZ: 91.2
+                    </div>
+                </div>
+                
+                <textarea 
+                    id="grades-input" 
+                    placeholder="Öğrenci isimlerini ve notlarını yukarıdaki formatta giriniz..."
+                    class="w-full h-64 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 mb-4"
+                ></textarea>
+                
+                <div class="flex gap-4">
+                    <button id="save-grades" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 font-medium">Notları Kaydet</button>
+                    <button id="clear-grades" class="bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700 font-medium">Notları Temizle</button>
+                </div>
+                <span id="grades-save-feedback" class="ml-2 text-green-600 hidden">Notlar kaydedildi!</span>
+            </div>
+            
+            <!-- Current Grades Display -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4">Mevcut Notlar</h2>
+                <div id="current-grades-display" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Current grades will be displayed here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Comments Settings Tab -->
+        <div id="comments-tab" class="hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Çok İyi Comments -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-xl font-semibold text-green-700 mb-4">Çok İyi Seviyesi Yorumları</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Yorum Türü 1</label>
+                            <textarea id="comment-cok-iyi-1" class="w-full h-24 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500" placeholder="Çok iyi seviye için 1. yorum türünü girin...">Öğrenme sürecinde istekli ve aktif katılımın, verimli çalışmaların sayesinde elde ettiğin akademik başarın için seni kutluyorum. Derslerdeki aktif katılımından gayet memnunum. Gelecek döneme hazırlık yapmak amacıyla yeni nesil sorular çözmen faydalı olacaktır. Sana güveniyor, başarılarını sürdüreceğine inanıyorum.</textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Yorum Türü 2</label>
+                            <textarea id="comment-cok-iyi-2" class="w-full h-24 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500" placeholder="Çok iyi seviye için 2. yorum türünü girin...">Öğrenme sürecindeki istekli ve aktif katılımın ile gerçekleştirdiğin verimli çalışmalar sayesinde elde ettiğin akademik başarıdan dolayı seni tebrik ediyorum. Derslerdeki aktifliğinden ve katkılarından oldukça memnunum. Bu başarının kalıcılığını sağlamak ve kendini bir adım daha ileriye taşımak adına, gelecek döneme hazırlık amacıyla yeni nesil sorular çözmen oldukça yararlı olacaktır. Sana güveniyor; başarılarını sürdüreceğine inanıyorum.</textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Yorum Türü 3</label>
+                            <textarea id="comment-cok-iyi-3" class="w-full h-24 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500" placeholder="Çok iyi seviye için 3. yorum türünü girin..." disabled>Bu seviye için sadece 2 yorum türü kullanılıyor.</textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- İyi Comments -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-xl font-semibold text-blue-700 mb-4">İyi Seviyesi Yorumları</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Yorum Türü 1</label>
+                            <textarea id="comment-iyi-1" class="w-full h-24 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="İyi seviye için 1. yorum türünü girin...">Düzenli ve verimli çalışmaların sonucunda elde ettiğin akademik başarın için seni tebrik ediyorum. Bol bol kitap okuman mantık muhakeme gerektiren sorularda gelişmene katkıda bulunacaktır. Gelecek döneme hazırlık yapmak amacıyla EBA dijital platformu üzerinden çalışmalar gerçekleştirmen faydalı olacaktır. Sana güveniyor, başarılarını sürdüreceğine inanıyorum.</textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Yorum Türü 2</label>
+                            <textarea id="comment-iyi-2" class="w-full h-24 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="İyi seviye için 2. yorum türünü girin...">Düzenli ve özverili çalışmalarının sonucunda elde ettiğin başarından dolayı seni kutluyorum. Bol bol kitap okuyarak okuduğunu anlama ve mantık yürütme becerini daha da geliştirebilirsin. Gelecek döneme hazırlık için EBA üzerinden düzenli çalışmalar yapmanı ve ödevlerin dışında da ek sorular çözmen yararlı olacaktır. Başarılarının devamını diliyorum.</textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Yorum Türü 3</label>
+                            <textarea id="comment-iyi-3" class="w-full h-24 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="Bu seviye için sadece 2 yorum türü kullanılıyor." disabled>Bu seviye için sadece 2 yorum türü kullanılıyor.</textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Orta Comments -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-xl font-semibold text-yellow-700 mb-4">Orta Seviyesi Yorumları</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Orta İyi</label>
+                            <textarea id="comment-orta-1" class="w-full h-24 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500" placeholder="Orta seviye için 1. yorum türünü girin...">Düzenli ve verimli çalışmaların sonucunda elde ettiğin akademik başarın için seni tebrik ediyorum. Derslerdeki aktif katılımından gayet memnunum. Bol bol kitap okuman mantık muhakeme gerektiren sorularda gelişmene katkıda bulunacaktır. Gelecek döneme hazırlık yapmak amacıyla EBA dijital platformu üzerinden çalışmalar gerçekleştirmeni öneriyorum. Matematik problemlerini çözerken soruda verilenleri ve istenenleri kısaca not alman, işlem basamaklarını adım adım yazman problemleri daha rahat çözmene yardımcı olacaktır. Sana güveniyor, başarılarını sürdüreceğine inanıyorum.</textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Orta Düşük</label>
+                            <textarea id="comment-orta-2" class="w-full h-24 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500" placeholder="Orta seviye için 2. yorum türünü girin...">Düzenli ve verimli çalışmalarını arttırdığın takdirde başarılarının da katlanarak artacağına inanıyorum. EBA dijital platformu üzerinden konu tekrar ve test çalışmaları gerçekleştirmen eksiklerini tamamlaman adına faydalı olacaktır. Bol bol kitap okuman mantık muhakeme gerektiren sorularda gelişmene katkıda bulunacaktır. Matematik problemlerini çözerken soruda verilenleri ve istenenleri kısaca not alman, işlem basamaklarını adım adım yazman problemleri daha rahat çözmene yardımcı olacaktır. Sana güveniyor, başarını arttıracağına inanıyorum.</textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Yorum Türü 3</label>
+                            <textarea id="comment-orta-3" class="w-full h-24 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500" placeholder="Bu seviye için sadece 2 yorum türü kullanılıyor." disabled>Bu seviye için sadece 2 yorum türü kullanılıyor.</textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Düşük Comments -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-xl font-semibold text-red-700 mb-4">Düşük Seviyesi Yorumları</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Yorum Türü 1</label>
+                            <textarea id="comment-dusuk-1" class="w-full h-24 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500" placeholder="Düşük seviye için yorum girin...">Düzenli ve verimli çalışmalarını arttırdığın takdirde başarılarının da aynı şekilde artacağına inanıyorum. İşlediğimiz konularını tekrar etmelisin. Ayrıca EBA dijital platformu üzerinden konu tekrar ve test çalışmalarıda gerçekleştirmen faydalı olacaktır. Mantıksal muhakeme becerinin gelişmesi için de bol bol kitap okumanı tavsiye ederim. Soru çözümlerinde işlemleri basamak basamak yazman dikkat ve işlem hatalarının azalması açısından yararlı olacaktır. Gelecek dönem motivasyonunu artırarak derslere aktif katılmanı bekliyorum. Sana güveniyor, başarılı olacağına inanıyorum.</textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Yorum Türü 2</label>
+                            <textarea id="comment-dusuk-2" class="w-full h-24 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500" placeholder="Bu seviye için sadece 1 yorum türü kullanılıyor." disabled>Bu seviye için sadece 1 yorum türü kullanılıyor.</textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Yorum Türü 3</label>
+                            <textarea id="comment-dusuk-3" class="w-full h-24 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500" placeholder="Bu seviye için sadece 1 yorum türü kullanılıyor." disabled>Bu seviye için sadece 1 yorum türü kullanılıyor.</textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Çok Düşük Comments -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-xl font-semibold text-red-800 mb-4">Çok Düşük Seviyesi Yorumları</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Yorum Türü 1</label>
+                            <textarea id="comment-cok-dusuk-1" class="w-full h-24 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500" placeholder="Çok düşük seviye için yorum girin...">Düzenli ve verimli çalışmalarını arttırdığın takdirde başarılarının da aynı şekilde artacağına inanıyorum. İşlediğimiz konularını tekrar etmelisin. Ayrıca EBA dijital platformu üzerinden konu tekrar ve test çalışmalarıda gerçekleştirmen faydalı olacaktır. Mantıksal muhakeme becerinin gelişmesi için de bol bol kitap okumanı tavsiye ederim. Soru çözümlerinde işlemleri basamak basamak yazman dikkat ve işlem hatalarının azalması açısından yararlı olacaktır. Gelecek dönem motivasyonunu artırarak derslere aktif katılmanı bekliyorum. Sana güveniyor, başarılı olacağına inanıyorum.</textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Yorum Türü 2</label>
+                            <textarea id="comment-cok-dusuk-2" class="w-full h-24 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500" placeholder="Bu seviye için sadece 1 yorum türü kullanılıyor." disabled>Bu seviye için sadece 1 yorum türü kullanılıyor.</textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Yorum Türü 3</label>
+                            <textarea id="comment-cok-dusuk-3" class="w-full h-24 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500" placeholder="Bu seviye için sadece 1 yorum türü kullanılıyor." disabled>Bu seviye için sadece 1 yorum türü kullanılıyor.</textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-6">
+                <button id="save-comments" class="bg-indigo-600 text-white px-6 py-3 rounded-lg hover:bg-indigo-700 font-medium">Yorumları Kaydet</button>
+                <span id="save-feedback" class="ml-2 text-green-600 hidden">Kaydedildi!</span>
+            </div>
+        </div>
+
+
+    </div>
+
+    <script>
+        // Student grades data with class information
+        const studentGrades = {
+            'MIRZA ÖZBEKLİ': { grade: 83.33, class: '6A' },
+            'SARE YILMAZ': { grade: 80.96, class: '6A' },
+            'YAĞIZ AVCI': { grade: 80.94, class: '6A' },
+            'DENİZ GÖKSU': { grade: 70.25, class: '6A' },
+            'SARP BALCIOĞLU': { grade: 69.05, class: '6A' },
+            'CEM AKDENİZ': { grade: 61.92, class: '6A' },
+            'AYSAN SEIFZADEH': { grade: 59.52, class: '6A' },
+            'SELİM SANCAK': { grade: 59.51, class: '6A' },
+            'MELİS MİRA OSMANBAŞ': { grade: 58.35, class: '6A' },
+            'BERKEN AREL AYAZ': { grade: 54.75, class: '6A' },
+            'ATLAS BAHADIR': { grade: 50.01, class: '6A' },
+            'BADE SEZGİN': { grade: 48.80, class: '6A' },
+            'ÖMER KALEBAŞ': { grade: 35.71, class: '6A' },
+            'KEREM SAYAR': { grade: 30.96, class: '6A' },
+            'DURU KÜÇÜKSÜMBÜL': { grade: 30.95, class: '6A' },
+            'ASYA MİNA ÖZ': { grade: 20.24, class: '6A' },
+            'DURU MİRA ÖDÜL': { grade: 19.04, class: '6A' },
+            'DOĞUKAN KILIÇ': { grade: 16.67, class: '6A' },
+            'ELA YILMAZ': { grade: 11.92, class: '6A' },
+            'MERT ALİ ÜNLÜ': { grade: 11.91, class: '6A' },
+            'ADA ERAKPINAR': { grade: 5.95, class: '6A' },
+            'DENİZ EROL BAŞARSLAN': { grade: -1.18, class: '6A' },
+            'AYŞE ÖYKÜ YILDIRIM': { grade: 86.91, class: '6B' },
+            'PELİN USTA': { grade: 77.39, class: '6B' },
+            'MİRA TEMÜR': { grade: 77.37, class: '6B' },
+            'BADE ŞAHİN': { grade: 69.04, class: '6B' },
+            'BATU DURUKAN': { grade: 63.09, class: '6B' },
+            'ELİS TEKE': { grade: 61.91, class: '6B' },
+            'ABDULKADİR ALP ALTINTAŞ': { grade: 55.94, class: '6B' },
+            'AYŞE SERRA KARTAL': { grade: 51.19, class: '6B' },
+            'DERİN BOZKURT': { grade: 47.61, class: '6B' },
+            'MERT RIZGAR YEŞİLMEN': { grade: 46.42, class: '6B' },
+            'NAZLI USKUÇ': { grade: 40.48, class: '6B' },
+            'DENİZ ÇAKIR': { grade: 38.11, class: '6B' },
+            'DEMİR ALİ KABAKTAŞ': { grade: 38.09, class: '6B' },
+            'ELİF SARE GENÇALP': { grade: 30.94, class: '6B' },
+            'EFE ÇAĞLAR': { grade: 29.76, class: '6B' },
+            'ANIL CANSU YILMAZ': { grade: 20.22, class: '6B' },
+            'EYMEN ÖZDEMİR': { grade: 19.04, class: '6B' },
+            'EGEMEN ÇALIŞKAN': { grade: 16.67, class: '6B' },
+            'ERDAL ATİLLA ŞAKAR': { grade: 13.11, class: '6B' },
+            'EFE ATTEPE': { grade: 1.19, class: '6B' },
+            'ARES SULEYMAN DOĞAN': { grade: 0, class: '6B' },
+            'DERİN SINEF DİN': { grade: -7.14, class: '6B' },
+            'DORUK DOĞAN': { grade: 95.25, class: '6C' },
+            'YAĞMUR ELİF BİNGÖL': { grade: 85.73, class: '6C' },
+            'MEHMET YAMAN MUMCU': { grade: 71.44, class: '6C' },
+            'KUZEY PEKŞEN': { grade: 58.35, class: '6C' },
+            'HALİL İBRAHİM BAYSOY': { grade: 58.33, class: '6C' },
+            'İPEK PAPİN': { grade: 55.97, class: '6C' },
+            'ARVEN TÜRK': { grade: 54.76, class: '6C' },
+            'SARP SALİHOĞLU': { grade: 50.00, class: '6C' },
+            'CANSU YILMAZ': { grade: 48.80, class: '6C' },
+            'CEMAL SALMANLI': { grade: 46.43, class: '6C' },
+            'ALİ KAAN MERCAN': { grade: 46.42, class: '6C' },
+            'KEREM TEKİN': { grade: 46.42, class: '6C' },
+            'NASRİ ÇİÇEK': { grade: 45.24, class: '6C' },
+            'MİRA İNECİ': { grade: 40.49, class: '6C' },
+            'AYAZ ALİ YILDIRIM': { grade: 36.89, class: '6C' },
+            'MEHMET ÇAĞAN KIZILOĞLU': { grade: 29.78, class: '6C' },
+            'ÖYKÜ CAP': { grade: 29.77, class: '6C' },
+            'ASYA KARAMAN': { grade: 19.03, class: '6C' },
+            'ELİF ADRİANA OKUR': { grade: 14.27, class: '6C' },
+            'BARIŞ TOKGÖZ': { grade: 10.70, class: '6C' },
+            'ALYA SENA ÇİÇEK': { grade: 1.18, class: '6C' },
+            'RABİA BAHAR ÇAN': { grade: -2.39, class: '6C' }
+        };
+
+        // Grade level determination
+        function getGradeLevel(grade) {
+            if (grade >= 80) return 'cok-iyi';
+            if (grade >= 66) return 'iyi';
+            if (grade >= 51) return 'orta';
+            if (grade >= 28) return 'orta';
+            if (grade >= 14) return 'dusuk';
+            return 'cok-dusuk';
+        }
+
+        // Helper function to get student data
+        function getStudentData(studentName) {
+            const data = studentGrades[studentName.toUpperCase()];
+            return data || { grade: 0, class: 'Bilinmiyor' };
+        }
+
+        function getCommentType(grade, level, index) {
+            if (level === 'dusuk' || level === 'cok-dusuk') return '1'; // Always use comment type 1 for düşük levels
+            if (level === 'orta') {
+                return grade >= 51 ? '1' : '2'; // 1 = Orta İyi, 2 = Orta Düşük
+            }
+            // For cok-iyi and iyi, alternate between 1 and 2 for balanced distribution
+            return ((index % 2) + 1).toString();
+        }
+
+        // Tab functionality
+        const tabEvaluation = document.getElementById('tab-evaluation');
+        const tabGrades = document.getElementById('tab-grades');
+        const tabComments = document.getElementById('tab-comments');
+        const evaluationTab = document.getElementById('evaluation-tab');
+        const gradesTab = document.getElementById('grades-tab');
+        const commentsTab = document.getElementById('comments-tab');
+
+        function switchTab(activeTab, activeContent) {
+            // Reset all tabs
+            [tabEvaluation, tabGrades, tabComments].forEach(tab => {
+                tab.classList.add('bg-gray-200', 'text-gray-700');
+                tab.classList.remove('bg-indigo-600', 'text-white');
+            });
+            
+            // Hide all content
+            [evaluationTab, gradesTab, commentsTab].forEach(content => {
+                content.classList.add('hidden');
+            });
+            
+            // Activate selected tab and content
+            activeTab.classList.add('bg-indigo-600', 'text-white');
+            activeTab.classList.remove('bg-gray-200', 'text-gray-700');
+            activeContent.classList.remove('hidden');
+        }
+
+        tabEvaluation.addEventListener('click', () => {
+            switchTab(tabEvaluation, evaluationTab);
+        });
+
+        tabGrades.addEventListener('click', () => {
+            switchTab(tabGrades, gradesTab);
+            displayCurrentGrades();
+        });
+
+        tabComments.addEventListener('click', () => {
+            switchTab(tabComments, commentsTab);
+        });
+
+        // Auto evaluate all students
+        document.getElementById('auto-evaluate').addEventListener('click', () => {
+            console.log('Auto evaluate button clicked!'); // Debug log
+            
+            const commentsList = document.getElementById('comments-list');
+            commentsList.innerHTML = '';
+            
+            // Group students by class first
+            const classSections = {
+                '6A': [],
+                '6B': [],
+                '6C': []
+            };
+            
+            // Sort students into class groups and alphabetically within each class
+            Object.entries(studentGrades).forEach(([fullName, studentData]) => {
+                if (classSections[studentData.class]) {
+                    classSections[studentData.class].push([fullName, studentData]);
+                }
+            });
+            
+            // Sort alphabetically within each class
+            Object.keys(classSections).forEach(className => {
+                classSections[className].sort((a, b) => {
+                    return a[0].localeCompare(b[0], 'tr', { sensitivity: 'base' });
+                });
+            });
+            
+            // Process each class section
+            Object.entries(classSections).forEach(([className, students]) => {
+                if (students.length > 0) {
+                    // Create class header
+                    const classHeader = document.createElement('div');
+                    classHeader.className = 'bg-indigo-600 text-white p-3 rounded-lg font-bold text-lg mb-4 text-center';
+                    classHeader.textContent = `${className} SINIFI`;
+                    commentsList.appendChild(classHeader);
+                    
+                    // Process students in alphabetical order (already sorted above)
+                    students.forEach(([fullName, studentData], index) => {
+                        const level = getGradeLevel(studentData.grade);
+                        let commentType = getCommentType(studentData.grade, level, index);
+                        
+                        // Fix for düşük and çok-düşük levels
+                        if (level === 'dusuk' || level === 'cok-dusuk') {
+                            commentType = '1';
+                        }
+                        
+                        const commentElement = document.getElementById(`comment-${level}-${commentType}`);
+                        const commentText = commentElement ? commentElement.value : '';
+                        
+                        console.log(`Processing ${fullName}: level=${level}, type=${commentType}, hasText=${!!commentText}`);
+                        
+                        if (commentText && commentText.trim()) {
+                            const firstName = fullName.split(' ')[0];
+                            const formattedFirstName = firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase();
+                            const comment = `Sevgili ${formattedFirstName},\n${commentText}\nBatıkan ÖZTUNALI`;
+                            
+                            // Create individual comment card
+                            createCommentCard(formattedFirstName, fullName, comment, studentData.grade, level, commentType, studentData.class);
+                        }
+                    });
+                }
+            });
+            
+            document.getElementById('output-area').classList.remove('hidden');
+            document.getElementById('output-area').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Load saved comments
+        function loadSavedComments() {
+            const levels = ['cok-iyi', 'iyi', 'orta', 'dusuk', 'cok-dusuk'];
+            levels.forEach(level => {
+                for (let i = 1; i <= 3; i++) {
+                    const saved = localStorage.getItem(`comment-${level}-${i}`);
+                    if (saved) {
+                        const element = document.getElementById(`comment-${level}-${i}`);
+                        if (element) element.value = saved;
+                    }
+                }
+            });
+        }
+
+        // Save comments
+        document.getElementById('save-comments').addEventListener('click', () => {
+            const levels = ['cok-iyi', 'iyi', 'orta', 'dusuk', 'cok-dusuk'];
+            levels.forEach(level => {
+                for (let i = 1; i <= 3; i++) {
+                    const element = document.getElementById(`comment-${level}-${i}`);
+                    if (element) {
+                        const value = element.value;
+                        localStorage.setItem(`comment-${level}-${i}`, value);
+                    }
+                }
+            });
+            
+            const feedback = document.getElementById('save-feedback');
+            feedback.classList.remove('hidden');
+            setTimeout(() => feedback.classList.add('hidden'), 2000);
+        });
+
+
+
+        // Process students
+        document.getElementById('process-students').addEventListener('click', () => {
+            const studentList = document.getElementById('student-list').value;
+            const lines = studentList.split('\n').filter(line => line.trim() !== '');
+            
+            // Filter out class headers and empty lines
+            const students = lines.filter(line => {
+                const trimmed = line.trim();
+                return trimmed !== '' && 
+                       !trimmed.includes('SINIFI:') && 
+                       !trimmed.startsWith('6A') && 
+                       !trimmed.startsWith('6B') && 
+                       !trimmed.startsWith('6C') &&
+                       !trimmed.startsWith('BU SINIF');
+            });
+            
+            const container = document.getElementById('students-container');
+            container.innerHTML = '';
+            
+            students.forEach((student, index) => {
+                const studentCard = createStudentCard(student.trim(), index);
+                container.appendChild(studentCard);
+            });
+        });
+
+        function createStudentCard(studentName, index) {
+            const card = document.createElement('div');
+            card.className = 'bg-white rounded-lg shadow-md p-4';
+            
+            // Check if student has grade data
+            const studentData = getStudentData(studentName);
+            const hasGrade = studentData.grade !== 0;
+            
+            // Determine comment type options based on level
+            const getCommentTypeOptions = (level) => {
+                if (level === 'dusuk') {
+                    return `
+                        <option value="1">Düşük (14-27)</option>
+                        <option value="2">Çok Düşük (0-13)</option>
+                    `;
+                } else if (level === 'cok-dusuk') {
+                    return '<option value="2">Çok Düşük (0-13)</option>';
+                } else if (level === 'orta') {
+                    return `
+                        <option value="1">Orta İyi</option>
+                        <option value="2">Orta Düşük</option>
+                    `;
+                } else {
+                    return `
+                        <option value="1">Yorum Türü 1</option>
+                        <option value="2">Yorum Türü 2</option>
+                    `;
+                }
+            };
+            
+            card.innerHTML = `
+                <h3 class="font-semibold text-gray-800 mb-3">${studentName} ${hasGrade ? `(${studentData.grade.toFixed(1)} - ${studentData.class})` : '(Not bulunamadı)'}</h3>
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Seviye</label>
+                        <select class="level-select w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-indigo-500" data-student="${studentName}">
+                            <option value="">Seviye Seçin</option>
+                            <option value="cok-iyi">Çok İyi</option>
+                            <option value="iyi">İyi</option>
+                            <option value="orta">Orta</option>
+                            <option value="dusuk">Düşük</option>
+                            <option value="cok-dusuk">Çok Düşük</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Yorum Türü</label>
+                        <select class="comment-type-select w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-indigo-500" data-student="${studentName}">
+                            <option value="">Tür Seçin</option>
+                        </select>
+                    </div>
+                    <button class="generate-btn w-full bg-indigo-600 text-white py-2 rounded hover:bg-indigo-700" data-student="${studentName}">
+                        Yorum Oluştur
+                    </button>
+                </div>
+            `;
+            
+            // Auto-fill if grade exists
+            if (hasGrade) {
+                const level = getGradeLevel(studentData.grade);
+                const levelSelect = card.querySelector('.level-select');
+                const commentTypeSelect = card.querySelector('.comment-type-select');
+                
+                levelSelect.value = level;
+                commentTypeSelect.innerHTML = '<option value="">Tür Seçin</option>' + getCommentTypeOptions(level);
+                
+                const commentType = getCommentType(studentData.grade, level, index);
+                commentTypeSelect.value = commentType;
+            }
+            
+            // Add event listeners
+            const levelSelect = card.querySelector('.level-select');
+            const commentTypeSelect = card.querySelector('.comment-type-select');
+            
+            levelSelect.addEventListener('change', () => {
+                const level = levelSelect.value;
+                commentTypeSelect.innerHTML = '<option value="">Tür Seçin</option>';
+                
+                if (level) {
+                    commentTypeSelect.innerHTML += getCommentTypeOptions(level);
+                }
+            });
+            
+            const generateBtn = card.querySelector('.generate-btn');
+            generateBtn.addEventListener('click', () => {
+                generateComment(studentName, card);
+            });
+            
+            return card;
+        }
+
+        function generateComment(studentName, card) {
+            const levelSelect = card.querySelector('.level-select');
+            const commentTypeSelect = card.querySelector('.comment-type-select');
+            
+            const level = levelSelect.value;
+            const commentType = commentTypeSelect.value;
+            
+            if (!level || !commentType) {
+                // Create inline message instead of alert
+                let existingMessage = card.querySelector('.error-message');
+                if (existingMessage) {
+                    existingMessage.remove();
+                }
+                
+                const errorMessage = document.createElement('div');
+                errorMessage.className = 'error-message bg-red-100 border border-red-400 text-red-700 px-3 py-2 rounded mt-2 text-sm';
+                errorMessage.textContent = 'Lütfen seviye ve yorum türünü seçin.';
+                card.appendChild(errorMessage);
+                
+                setTimeout(() => {
+                    if (errorMessage.parentNode) {
+                        errorMessage.remove();
+                    }
+                }, 3000);
+                return;
+            }
+            
+            const commentText = document.getElementById(`comment-${level}-${commentType}`).value;
+            
+            if (!commentText.trim()) {
+                // Create inline message instead of alert
+                let existingMessage = card.querySelector('.error-message');
+                if (existingMessage) {
+                    existingMessage.remove();
+                }
+                
+                const errorMessage = document.createElement('div');
+                errorMessage.className = 'error-message bg-red-100 border border-red-400 text-red-700 px-3 py-2 rounded mt-2 text-sm';
+                errorMessage.textContent = 'Bu seviye ve tür için yorum metni bulunamadı. Lütfen yorum ayarlarından ekleyin.';
+                card.appendChild(errorMessage);
+                
+                setTimeout(() => {
+                    if (errorMessage.parentNode) {
+                        errorMessage.remove();
+                    }
+                }, 3000);
+                return;
+            }
+            
+            // Extract first name from full name
+            const firstName = studentName.split(' ')[0];
+            const formattedFirstName = firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase();
+            const fullComment = `Sevgili ${formattedFirstName},\n${commentText}\nBatıkan ÖZTUNALI`;
+            
+            // Clear existing comments and create new one
+            const commentsList = document.getElementById('comments-list');
+            commentsList.innerHTML = '';
+            
+            // Get grade for display
+            const studentData = getStudentData(studentName);
+            
+            // Create individual comment card
+            createCommentCard(firstName, studentName, fullComment, studentData.grade, level, commentType, studentData.class);
+            
+            document.getElementById('output-area').classList.remove('hidden');
+            
+            // Scroll to output
+            document.getElementById('output-area').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Create individual comment card
+        function createCommentCard(firstName, fullName, comment, grade, level, commentType, studentClass = '') {
+            const commentsList = document.getElementById('comments-list');
+            
+            const commentCard = document.createElement('div');
+            commentCard.className = 'bg-gray-50 border border-gray-200 rounded-lg p-4';
+            
+            commentCard.innerHTML = `
+                <div class="flex justify-between items-start mb-3">
+                    <h3 class="font-semibold text-gray-800">${fullName} (${grade.toFixed(1)} - ${studentClass})</h3>
+                    <button class="copy-single-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700" data-comment="${comment}">
+                        Kopyala
+                    </button>
+                </div>
+                <div class="comment-text bg-white p-3 rounded border text-sm whitespace-pre-wrap mb-3">${comment}</div>
+                
+                <!-- Alternative Comment Generation -->
+                <div class="border-t pt-3">
+                    <h4 class="text-sm font-medium text-gray-700 mb-2">Farklı Yorum Oluştur:</h4>
+                    <div class="grid grid-cols-2 gap-3 mb-3">
+                        <div>
+                            <select class="alt-level-select w-full p-2 text-sm border border-gray-300 rounded focus:ring-2 focus:ring-indigo-500">
+                                <option value="">Seviye Seçin</option>
+                                <option value="cok-iyi">Çok İyi</option>
+                                <option value="iyi">İyi</option>
+                                <option value="orta">Orta</option>
+                                <option value="dusuk">Düşük</option>
+                                <option value="cok-dusuk">Çok Düşük</option>
+                            </select>
+                        </div>
+                        <div>
+                            <select class="alt-comment-type-select w-full p-2 text-sm border border-gray-300 rounded focus:ring-2 focus:ring-indigo-500">
+                                <option value="">Tür Seçin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="generate-alt-btn bg-orange-600 text-white px-3 py-1 rounded text-sm hover:bg-orange-700" data-student="${fullName}" data-firstname="${firstName}">
+                        Alternatif Yorum Oluştur
+                    </button>
+                </div>
+                
+                <!-- Alternative Comments Container -->
+                <div class="alt-comments-container mt-3"></div>
+            `;
+            
+            commentsList.appendChild(commentCard);
+            
+            // Add event listeners for alternative comment generation
+            const altLevelSelect = commentCard.querySelector('.alt-level-select');
+            const altCommentTypeSelect = commentCard.querySelector('.alt-comment-type-select');
+            const generateAltBtn = commentCard.querySelector('.generate-alt-btn');
+            const altCommentsContainer = commentCard.querySelector('.alt-comments-container');
+            const copySingleBtn = commentCard.querySelector('.copy-single-btn');
+            
+            // Level change handler for alternative comments
+            altLevelSelect.addEventListener('change', () => {
+                const level = altLevelSelect.value;
+                altCommentTypeSelect.innerHTML = '<option value="">Tür Seçin</option>';
+                
+                if (level) {
+                    if (level === 'dusuk' || level === 'cok-dusuk') {
+                        altCommentTypeSelect.innerHTML += '<option value="1">Yorum Türü 1</option>';
+                    } else if (level === 'orta') {
+                        altCommentTypeSelect.innerHTML += `
+                            <option value="1">Orta İyi</option>
+                            <option value="2">Orta Düşük</option>
+                        `;
+                    } else {
+                        altCommentTypeSelect.innerHTML += `
+                            <option value="1">Yorum Türü 1</option>
+                            <option value="2">Yorum Türü 2</option>
+                        `;
+                    }
+                }
+            });
+            
+            // Generate alternative comment
+            generateAltBtn.addEventListener('click', () => {
+                const level = altLevelSelect.value;
+                const commentType = altCommentTypeSelect.value;
+                
+                if (!level || !commentType) {
+                    // Show inline error
+                    let existingError = commentCard.querySelector('.alt-error');
+                    if (existingError) existingError.remove();
+                    
+                    const errorDiv = document.createElement('div');
+                    errorDiv.className = 'alt-error bg-red-100 border border-red-400 text-red-700 px-2 py-1 rounded mt-2 text-xs';
+                    errorDiv.textContent = 'Lütfen seviye ve yorum türünü seçin.';
+                    generateAltBtn.parentNode.appendChild(errorDiv);
+                    
+                    setTimeout(() => {
+                        if (errorDiv.parentNode) errorDiv.remove();
+                    }, 3000);
+                    return;
+                }
+                
+                const commentText = document.getElementById(`comment-${level}-${commentType}`).value;
+                
+                if (!commentText.trim()) {
+                    // Show inline error
+                    let existingError = commentCard.querySelector('.alt-error');
+                    if (existingError) existingError.remove();
+                    
+                    const errorDiv = document.createElement('div');
+                    errorDiv.className = 'alt-error bg-red-100 border border-red-400 text-red-700 px-2 py-1 rounded mt-2 text-xs';
+                    errorDiv.textContent = 'Bu seviye için yorum metni bulunamadı.';
+                    generateAltBtn.parentNode.appendChild(errorDiv);
+                    
+                    setTimeout(() => {
+                        if (errorDiv.parentNode) errorDiv.remove();
+                    }, 3000);
+                    return;
+                }
+                
+                const formattedFirstName = firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase();
+                const altComment = `Sevgili ${formattedFirstName},\n${commentText}\nBatıkan ÖZTUNALI`;
+                
+                // Create alternative comment card
+                const altCommentDiv = document.createElement('div');
+                altCommentDiv.className = 'bg-blue-50 border border-blue-200 rounded p-3 mt-2';
+                altCommentDiv.innerHTML = `
+                    <div class="flex justify-between items-start mb-2">
+                        <h5 class="text-sm font-medium text-blue-800">Alternatif Yorum</h5>
+                        <button class="copy-alt-btn bg-blue-600 text-white px-2 py-1 rounded text-xs hover:bg-blue-700" data-comment="${altComment}">
+                            Kopyala
+                        </button>
+                    </div>
+                    <div class="text-xs text-blue-900 whitespace-pre-wrap">${altComment}</div>
+                `;
+                
+                altCommentsContainer.appendChild(altCommentDiv);
+                
+                // Add copy functionality to alternative comment
+                const copyAltBtn = altCommentDiv.querySelector('.copy-alt-btn');
+                copyAltBtn.addEventListener('click', () => {
+                    const commentText = copyAltBtn.getAttribute('data-comment');
+                    navigator.clipboard.writeText(commentText).then(() => {
+                        const originalText = copyAltBtn.textContent;
+                        copyAltBtn.textContent = 'Kopyalandı!';
+                        copyAltBtn.classList.add('bg-green-600');
+                        copyAltBtn.classList.remove('bg-blue-600');
+                        
+                        setTimeout(() => {
+                            copyAltBtn.textContent = originalText;
+                            copyAltBtn.classList.remove('bg-green-600');
+                            copyAltBtn.classList.add('bg-blue-600');
+                        }, 1500);
+                    });
+                });
+                
+                // Show success message
+                let existingError = commentCard.querySelector('.alt-error');
+                if (existingError) existingError.remove();
+                
+                const successDiv = document.createElement('div');
+                successDiv.className = 'alt-error bg-green-100 border border-green-400 text-green-700 px-2 py-1 rounded mt-2 text-xs';
+                successDiv.textContent = 'Alternatif yorum oluşturuldu!';
+                generateAltBtn.parentNode.appendChild(successDiv);
+                
+                setTimeout(() => {
+                    if (successDiv.parentNode) successDiv.remove();
+                }, 2000);
+            });
+            
+            // Copy single comment
+            copySingleBtn.addEventListener('click', () => {
+                const commentTextElement = commentCard.querySelector('.comment-text');
+                const commentText = commentTextElement.textContent;
+                
+                navigator.clipboard.writeText(commentText).then(() => {
+                    const originalText = copySingleBtn.textContent;
+                    copySingleBtn.textContent = 'Kopyalandı!';
+                    copySingleBtn.classList.add('bg-green-600');
+                    copySingleBtn.classList.remove('bg-blue-600');
+                    
+                    setTimeout(() => {
+                        copySingleBtn.textContent = originalText;
+                        copySingleBtn.classList.remove('bg-green-600');
+                        copySingleBtn.classList.add('bg-blue-600');
+                    }, 1500);
+                }).catch(() => {
+                    // Fallback for older browsers
+                    const textArea = document.createElement('textarea');
+                    textArea.value = commentText;
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textArea);
+                    
+                    const originalText = copySingleBtn.textContent;
+                    copySingleBtn.textContent = 'Kopyalandı!';
+                    copySingleBtn.classList.add('bg-green-600');
+                    copySingleBtn.classList.remove('bg-blue-600');
+                    
+                    setTimeout(() => {
+                        copySingleBtn.textContent = originalText;
+                        copySingleBtn.classList.remove('bg-green-600');
+                        copySingleBtn.classList.add('bg-blue-600');
+                    }, 1500);
+                });
+            });
+        }
+
+        // Copy all functionality
+        document.getElementById('copy-all-comments').addEventListener('click', () => {
+            const commentCards = document.querySelectorAll('#comments-list .comment-text');
+            let allComments = '';
+            
+            commentCards.forEach(card => {
+                allComments += card.textContent + '\n\n';
+            });
+            
+            navigator.clipboard.writeText(allComments.trim()).then(() => {
+                const feedback = document.getElementById('copy-all-feedback');
+                feedback.classList.remove('hidden');
+                setTimeout(() => feedback.classList.add('hidden'), 2000);
+            });
+        });
+
+        // Grade management functions
+        function saveCustomGrades() {
+            const gradesInput = document.getElementById('grades-input').value;
+            const lines = gradesInput.split('\n').filter(line => line.trim() !== '');
+            const customGrades = {};
+            let errorCount = 0;
+            
+            lines.forEach((line, index) => {
+                const trimmed = line.trim();
+                if (trimmed.includes(':')) {
+                    const parts = trimmed.split(':');
+                    if (parts.length === 2) {
+                        const name = parts[0].trim().toUpperCase();
+                        const gradeStr = parts[1].trim();
+                        const grade = parseFloat(gradeStr);
+                        
+                        if (!isNaN(grade)) {
+                            // Try to find class info from existing data
+                            const existingData = studentGrades[name];
+                            customGrades[name] = {
+                                grade: grade,
+                                class: existingData ? existingData.class : 'Yeni'
+                            };
+                        } else {
+                            errorCount++;
+                        }
+                    } else {
+                        errorCount++;
+                    }
+                } else if (trimmed !== '') {
+                    errorCount++;
+                }
+            });
+            
+            // Update studentGrades with custom grades
+            Object.assign(studentGrades, customGrades);
+            
+            // Save to localStorage
+            localStorage.setItem('customStudentGrades', JSON.stringify(customGrades));
+            
+            // Show feedback
+            const feedback = document.getElementById('grades-save-feedback');
+            feedback.textContent = `${Object.keys(customGrades).length} öğrenci notu kaydedildi!`;
+            if (errorCount > 0) {
+                feedback.textContent += ` (${errorCount} hatalı satır atlandı)`;
+            }
+            feedback.classList.remove('hidden');
+            setTimeout(() => feedback.classList.add('hidden'), 3000);
+            
+            // Update statistics
+            updateStatistics();
+            displayCurrentGrades();
+        }
+        
+        function clearCustomGrades() {
+            // Clear localStorage
+            localStorage.removeItem('customStudentGrades');
+            
+            // Clear input
+            document.getElementById('grades-input').value = '';
+            
+            // Reset to original grades
+            loadOriginalGrades();
+            
+            // Update display
+            updateStatistics();
+            displayCurrentGrades();
+            
+            // Show feedback
+            const feedback = document.getElementById('grades-save-feedback');
+            feedback.textContent = 'Notlar temizlendi, orijinal notlar yüklendi!';
+            feedback.classList.remove('hidden');
+            setTimeout(() => feedback.classList.add('hidden'), 3000);
+        }
+        
+        function loadOriginalGrades() {
+            // Reset to original data
+            Object.keys(studentGrades).forEach(key => delete studentGrades[key]);
+            Object.assign(studentGrades, {
+                'MIRZA ÖZBEKLİ': { grade: 83.33, class: '6A' },
+                'SARE YILMAZ': { grade: 80.96, class: '6A' },
+                'YAĞIZ AVCI': { grade: 80.94, class: '6A' },
+                'DENİZ GÖKSU': { grade: 70.25, class: '6A' },
+                'SARP BALCIOĞLU': { grade: 69.05, class: '6A' },
+                'CEM AKDENİZ': { grade: 61.92, class: '6A' },
+                'AYSAN SEIFZADEH': { grade: 59.52, class: '6A' },
+                'SELİM SANCAK': { grade: 59.51, class: '6A' },
+                'MELİS MİRA OSMANBAŞ': { grade: 58.35, class: '6A' },
+                'BERKEN AREL AYAZ': { grade: 54.75, class: '6A' },
+                'ATLAS BAHADIR': { grade: 50.01, class: '6A' },
+                'BADE SEZGİN': { grade: 48.80, class: '6A' },
+                'ÖMER KALEBAŞ': { grade: 35.71, class: '6A' },
+                'KEREM SAYAR': { grade: 30.96, class: '6A' },
+                'DURU KÜÇÜKSÜMBÜL': { grade: 30.95, class: '6A' },
+                'ASYA MİNA ÖZ': { grade: 20.24, class: '6A' },
+                'DURU MİRA ÖDÜL': { grade: 19.04, class: '6A' },
+                'DOĞUKAN KILIÇ': { grade: 16.67, class: '6A' },
+                'ELA YILMAZ': { grade: 11.92, class: '6A' },
+                'MERT ALİ ÜNLÜ': { grade: 11.91, class: '6A' },
+                'ADA ERAKPINAR': { grade: 5.95, class: '6A' },
+                'DENİZ EROL BAŞARSLAN': { grade: -1.18, class: '6A' },
+                'AYŞE ÖYKÜ YILDIRIM': { grade: 86.91, class: '6B' },
+                'PELİN USTA': { grade: 77.39, class: '6B' },
+                'MİRA TEMÜR': { grade: 77.37, class: '6B' },
+                'BADE ŞAHİN': { grade: 69.04, class: '6B' },
+                'BATU DURUKAN': { grade: 63.09, class: '6B' },
+                'ELİS TEKE': { grade: 61.91, class: '6B' },
+                'ABDULKADİR ALP ALTINTAŞ': { grade: 55.94, class: '6B' },
+                'AYŞE SERRA KARTAL': { grade: 51.19, class: '6B' },
+                'DERİN BOZKURT': { grade: 47.61, class: '6B' },
+                'MERT RIZGAR YEŞİLMEN': { grade: 46.42, class: '6B' },
+                'NAZLI USKUÇ': { grade: 40.48, class: '6B' },
+                'DENİZ ÇAKIR': { grade: 38.11, class: '6B' },
+                'DEMİR ALİ KABAKTAŞ': { grade: 38.09, class: '6B' },
+                'ELİF SARE GENÇALP': { grade: 30.94, class: '6B' },
+                'EFE ÇAĞLAR': { grade: 29.76, class: '6B' },
+                'ANIL CANSU YILMAZ': { grade: 20.22, class: '6B' },
+                'EYMEN ÖZDEMİR': { grade: 19.04, class: '6B' },
+                'EGEMEN ÇALIŞKAN': { grade: 16.67, class: '6B' },
+                'ERDAL ATİLLA ŞAKAR': { grade: 13.11, class: '6B' },
+                'EFE ATTEPE': { grade: 1.19, class: '6B' },
+                'ARES SULEYMAN DOĞAN': { grade: 0, class: '6B' },
+                'DERİN SINEF DİN': { grade: -7.14, class: '6B' },
+                'DORUK DOĞAN': { grade: 95.25, class: '6C' },
+                'YAĞMUR ELİF BİNGÖL': { grade: 85.73, class: '6C' },
+                'MEHMET YAMAN MUMCU': { grade: 71.44, class: '6C' },
+                'KUZEY PEKŞEN': { grade: 58.35, class: '6C' },
+                'HALİL İBRAHİM BAYSOY': { grade: 58.33, class: '6C' },
+                'İPEK PAPİN': { grade: 55.97, class: '6C' },
+                'ARVEN TÜRK': { grade: 54.76, class: '6C' },
+                'SARP SALİHOĞLU': { grade: 50.00, class: '6C' },
+                'CANSU YILMAZ': { grade: 48.80, class: '6C' },
+                'CEMAL SALMANLI': { grade: 46.43, class: '6C' },
+                'ALİ KAAN MERCAN': { grade: 46.42, class: '6C' },
+                'KEREM TEKİN': { grade: 46.42, class: '6C' },
+                'NASRİ ÇİÇEK': { grade: 45.24, class: '6C' },
+                'MİRA İNECİ': { grade: 40.49, class: '6C' },
+                'AYAZ ALİ YILDIRIM': { grade: 36.89, class: '6C' },
+                'MEHMET ÇAĞAN KIZILOĞLU': { grade: 29.78, class: '6C' },
+                'ÖYKÜ CAP': { grade: 29.77, class: '6C' },
+                'ASYA KARAMAN': { grade: 19.03, class: '6C' },
+                'ELİF ADRİANA OKUR': { grade: 14.27, class: '6C' },
+                'BARIŞ TOKGÖZ': { grade: 10.70, class: '6C' },
+                'ALYA SENA ÇİÇEK': { grade: 1.18, class: '6C' },
+                'RABİA BAHAR ÇAN': { grade: -2.39, class: '6C' }
+            });
+        }
+        
+        function loadCustomGrades() {
+            const saved = localStorage.getItem('customStudentGrades');
+            if (saved) {
+                const customGrades = JSON.parse(saved);
+                Object.assign(studentGrades, customGrades);
+            }
+        }
+        
+        function displayCurrentGrades() {
+            const container = document.getElementById('current-grades-display');
+            container.innerHTML = '';
+            
+            // Group by class
+            const classSections = { '6A': [], '6B': [], '6C': [], 'Yeni': [] };
+            
+            Object.entries(studentGrades).forEach(([name, data]) => {
+                const className = data.class || 'Yeni';
+                if (classSections[className]) {
+                    classSections[className].push([name, data]);
+                } else {
+                    classSections['Yeni'].push([name, data]);
+                }
+            });
+            
+            // Display each class
+            Object.entries(classSections).forEach(([className, students]) => {
+                if (students.length > 0) {
+                    students.sort((a, b) => a[0].localeCompare(b[0], 'tr'));
+                    
+                    const classDiv = document.createElement('div');
+                    classDiv.className = 'col-span-full mb-4';
+                    classDiv.innerHTML = `
+                        <h3 class="text-lg font-semibold text-indigo-700 mb-2">${className} Sınıfı (${students.length} öğrenci)</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+                            ${students.map(([name, data]) => {
+                                const level = getGradeLevel(data.grade);
+                                const levelColors = {
+                                    'cok-iyi': 'bg-green-100 text-green-800',
+                                    'iyi': 'bg-blue-100 text-blue-800',
+                                    'orta': 'bg-yellow-100 text-yellow-800',
+                                    'dusuk': 'bg-orange-100 text-orange-800',
+                                    'cok-dusuk': 'bg-red-100 text-red-800'
+                                };
+                                return `
+                                    <div class="p-2 rounded border ${levelColors[level] || 'bg-gray-100 text-gray-800'}">
+                                        <div class="font-medium text-sm">${name}</div>
+                                        <div class="text-xs">${data.grade.toFixed(1)}</div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    `;
+                    container.appendChild(classDiv);
+                }
+            });
+        }
+        
+        function updateStatistics() {
+            const stats = { 'cok-iyi': 0, 'iyi': 0, 'orta': 0, 'dusuk': 0, 'cok-dusuk': 0 };
+            
+            Object.values(studentGrades).forEach(data => {
+                const level = getGradeLevel(data.grade);
+                if (level === 'orta') {
+                    stats[data.grade >= 51 ? 'orta' : 'orta']++;
+                } else {
+                    stats[level]++;
+                }
+            });
+            
+            // Update the statistics display
+            const statElements = document.querySelectorAll('.grid .bg-green-100, .grid .bg-blue-100, .grid .bg-yellow-100, .grid .bg-orange-100, .grid .bg-red-100, .grid .bg-red-200');
+            if (statElements.length >= 6) {
+                statElements[0].querySelector('.text-green-500').textContent = `${stats['cok-iyi']} öğrenci`;
+                statElements[1].querySelector('.text-blue-500').textContent = `${stats['iyi']} öğrenci`;
+                
+                // For orta, we need to split between orta-iyi and orta-düşük
+                let ortaIyi = 0, ortaDusuk = 0;
+                Object.values(studentGrades).forEach(data => {
+                    if (data.grade >= 51 && data.grade < 66) ortaIyi++;
+                    else if (data.grade >= 28 && data.grade < 51) ortaDusuk++;
+                });
+                
+                statElements[2].querySelector('.text-yellow-500').textContent = `${ortaIyi} öğrenci`;
+                statElements[3].querySelector('.text-orange-500').textContent = `${ortaDusuk} öğrenci`;
+                statElements[4].querySelector('.text-red-500').textContent = `${stats['dusuk']} öğrenci`;
+                statElements[5].querySelector('.text-red-600').textContent = `${stats['cok-dusuk']} öğrenci`;
+            }
+        }
+        
+        // Event listeners for grade management
+        document.getElementById('save-grades').addEventListener('click', saveCustomGrades);
+        document.getElementById('clear-grades').addEventListener('click', clearCustomGrades);
+
+        // Load saved comments and custom grades on page load
+        loadSavedComments();
+        loadCustomGrades();
+        updateStatistics();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9951fdbb25966942',t:'MTc2MTU2NTk4Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
